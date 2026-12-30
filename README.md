@@ -46,7 +46,7 @@ jobs:
         name: Qualys WAS Scan
         steps:
           - name: Checkout
-            uses: actions/checkout@v3 
+            uses: actions/checkout@v4
             with:
                 fetch-depth: 0
     
@@ -85,15 +85,16 @@ jobs:
 ```
 
 To download the scan result in your repository, checkout the repository using below code. 
-If the repository is private, then add a PAT (personal access token) in the checkout step.
+For a different private repository, set `token:` to a personal access token with read access to that repository. Omit `token:` when the default workflow token has access.
 ```yaml
           - name: checkout code
-            uses: actions/checkout@v3
+            uses: actions/checkout@v4
             with:
              repository: GITHUB_USERNAME/REPOSITORY_NAME
              ref: BRANCH_NAME
              path: ./
-             PAT: ${{ secrets.ACCESS_TOKEN }}
+             token: ${{ secrets.ACCESS_TOKEN }}
+             persist-credentials: false
 
           - name: Download Result
             uses: actions/download-artifact@v4
@@ -115,7 +116,7 @@ jobs:
     name: Qualys WAS Scan
     steps:
       - name: Checkout
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
         with:
           fetch-depth: 0
       
@@ -153,15 +154,16 @@ jobs:
           SEND_MAIL: ${{ vars.SEND_MAIL }}
 ```
 To download the scan result in your repository, checkout the repository using the following code. 
-If the repository is private, then add a PAT (personal access token) in the checkout step.
+For a different private repository, set `token:` to a personal access token with read access to that repository. Omit `token:` when the default workflow token has access.
 ```yaml
       - name: checkout code
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
         with:
            repository: GITHUB_USERNAME/REPOSITORY_NAME
            ref: BRANCH_NAME
            path: ./
-           PAT: ${{ secrets.ACCESS_TOKEN }}
+           token: ${{ secrets.ACCESS_TOKEN }}
+           persist-credentials: false
 
       - name: Download Result
         uses: actions/download-artifact@v4
@@ -181,7 +183,7 @@ jobs:
     name: Qualys WAS Scan
     steps:
       - name: Checkout
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
         with:
           fetch-depth: 0
       
@@ -219,15 +221,16 @@ jobs:
           SEND_MAIL: ${{ vars.SEND_MAIL }}
 ```
 To download the scan result in your repository, checkout the repository using the following code. 
-If the repository is private, then add a PAT (personal access token) in the checkout step.
+For a different private repository, set `token:` to a personal access token with read access to that repository. Omit `token:` when the default workflow token has access.
 ```yaml
       - name: checkout code
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
         with:
            repository: GITHUB_USERNAME/REPOSITORY_NAME
            ref: BRANCH_NAME
            path: ./
-           PAT: ${{ secrets.ACCESS_TOKEN }}
+           token: ${{ secrets.ACCESS_TOKEN }}
+           persist-credentials: false
 
       - name: Download Result
         uses: actions/download-artifact@v4
@@ -249,7 +252,7 @@ jobs:
     name: Qualys WAS Scan
     steps:
       - name: Checkout
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
         with:
           fetch-depth: 0
       
@@ -287,15 +290,16 @@ jobs:
           SEND_MAIL: ${{ vars.SEND_MAIL }}
 ```
 To download the scan result in your repository, checkout the repository using the following code.
-If the repository is private, then add a PAT (personal access token) in the checkout step.
+For a different private repository, set `token:` to a personal access token with read access to that repository. Omit `token:` when the default workflow token has access.
 ```yaml
       - name: checkout code
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
         with:
            repository: GITHUB_USERNAME/REPOSITORY_NAME
            ref: BRANCH_NAME
            path: ./
-           PAT: ${{ secrets.ACCESS_TOKEN }}
+           token: ${{ secrets.ACCESS_TOKEN }}
+           persist-credentials: false
 
       - name: Download Result
         uses: actions/download-artifact@v4
@@ -306,7 +310,7 @@ If the repository is private, then add a PAT (personal access token) in the chec
 
 ## Prerequisites for Qualys WAS GitHub Action
 1. Valid Qualys Credentials and subscription to Qualys WAS and Qualys API.
-2. Use the `actions/checkout@v3` step with` fetch-depth: 0` before calling Qualys WAS GitHub action.
+2. Use the `actions/checkout@v4` step with `fetch-depth: 0` before calling Qualys WAS GitHub action.
 3. While working on the self-hosted runners, ensure that your machine has stable internet connection.
 4. Set the `API_SERVER` parameter to your Qualys API server URL (e.g. https://qualysapi.qualys.com). [Click here](https://www.qualys.com/platform-identification/) to identify the API server URL for your platform.
 5. Set the `AUTH_TYPE` parameter to one of `BASIC`, `OAUTH`, or `IDP`.
